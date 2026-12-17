@@ -1,0 +1,10 @@
+glcontext==3.2.0
+kokoro-onnx==0.6.1
+mapbox_earcut==2.1.0
+moderngl==5.13.0
+numpy==2.3.5
+onnxruntime==1.32.0
+pillow==13.0.0
+scipy==1.17.0
+shapely==2.2.0
+soundfile==0.14.0

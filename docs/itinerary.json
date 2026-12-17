@@ -1,0 +1,453 @@
+[
+  {
+    "day": 1,
+    "city": "London",
+    "base": "South Bank",
+    "week": "SAT",
+    "night": "South Bank",
+    "items": [
+      {
+        "start": "",
+        "name": "Heathrow",
+        "end": "11:30",
+        "mode": "Flight",
+        "minutes": 0,
+        "meet": "Heathrow arrivals",
+        "note": "Meet after baggage claim. Heathrow is a suggested airport.",
+        "xy": [
+          51.47,
+          -0.4543
+        ]
+      },
+      {
+        "start": "13:00",
+        "name": "South Bank",
+        "end": "14:00",
+        "mode": "Train + Tube",
+        "minutes": 60,
+        "meet": "Waterloo station clock",
+        "note": "Check in or drop bags. Allow extra time for the airport transfer.",
+        "xy": [
+          51.504,
+          -0.114
+        ]
+      },
+      {
+        "start": "15:10",
+        "name": "Big Ben",
+        "end": "15:30",
+        "mode": "Walk",
+        "minutes": 20,
+        "meet": "Westminster Bridge, south end",
+        "note": "Walk the riverfront for a view of Big Ben.",
+        "xy": [
+          51.5007,
+          -0.1246
+        ]
+      }
+    ],
+    "time": 5
+  },
+  {
+    "day": 2,
+    "city": "London",
+    "base": "South Bank",
+    "week": "SUN",
+    "night": "South Bank",
+    "items": [
+      {
+        "start": "10:10",
+        "name": "Borough Market",
+        "end": "10:30",
+        "mode": "Jubilee + walk",
+        "minutes": 20,
+        "meet": "Borough Market, Three Crown Square",
+        "note": "Take the Jubilee line to London Bridge. Share a market sandwich.",
+        "xy": [
+          51.5055,
+          -0.091
+        ]
+      },
+      {
+        "start": "13:40",
+        "name": "Tower Bridge",
+        "end": "14:00",
+        "mode": "Walk",
+        "minutes": 20,
+        "meet": "Tower Bridge, south tower",
+        "note": "Follow the south bank east past HMS Belfast.",
+        "xy": [
+          51.5055,
+          -0.0754
+        ]
+      }
+    ],
+    "time": 9
+  },
+  {
+    "day": 3,
+    "city": "London",
+    "base": "South Bank",
+    "week": "MON",
+    "night": "South Bank",
+    "items": [
+      {
+        "start": "10:35",
+        "name": "Covent Garden",
+        "end": "11:00",
+        "mode": "Walk",
+        "minutes": 25,
+        "meet": "Covent Garden Piazza",
+        "note": "Cross Waterloo Bridge and catch the street performers.",
+        "xy": [
+          51.5117,
+          -0.1226
+        ]
+      },
+      {
+        "start": "19:00",
+        "name": "West End",
+        "end": "19:30",
+        "mode": "Walk",
+        "minutes": 5,
+        "meet": "West End theatre entrance",
+        "note": "Allow 25 minutes to find seats. Confirm theatre and ticket time.",
+        "xy": [
+          51.5114,
+          -0.128
+        ]
+      }
+    ],
+    "time": 15
+  },
+  {
+    "day": 4,
+    "city": "Paris",
+    "base": "Opéra",
+    "week": "TUE",
+    "night": "Opéra",
+    "items": [
+      {
+        "start": "07:30",
+        "name": "St Pancras",
+        "end": "08:00",
+        "mode": "Tube + walk",
+        "minutes": 30,
+        "meet": "St Pancras International departures",
+        "note": "Allow 90 minutes for international check-in. Verify ticket instructions.",
+        "xy": [
+          51.5315,
+          -0.126
+        ]
+      },
+      {
+        "start": "09:30",
+        "name": "Gare du Nord",
+        "end": "12:50",
+        "mode": "Eurostar",
+        "minutes": 140,
+        "meet": "Gare du Nord arrivals",
+        "note": "Set clocks one hour forward. Arrive in Paris local time.",
+        "xy": [
+          48.8809,
+          2.3553
+        ]
+      },
+      {
+        "start": "13:30",
+        "name": "Opéra",
+        "end": "14:00",
+        "mode": "Metro + walk",
+        "minutes": 30,
+        "meet": "Palais Garnier steps",
+        "note": "Drop bags near Opéra.",
+        "xy": [
+          48.8719,
+          2.3316
+        ]
+      },
+      {
+        "start": "16:00",
+        "name": "Eiffel Tower",
+        "end": "16:30",
+        "mode": "Metro 8 + walk",
+        "minutes": 30,
+        "meet": "Champ de Mars",
+        "note": "From Opéra take line 8 to École Militaire. Stroll to the Seine.",
+        "xy": [
+          48.8584,
+          2.2945
+        ]
+      }
+    ],
+    "time": 21
+  },
+  {
+    "day": 5,
+    "city": "Paris",
+    "base": "Opéra",
+    "week": "WED",
+    "night": "Opéra",
+    "items": [
+      {
+        "start": "09:10",
+        "name": "Louvre",
+        "end": "09:30",
+        "mode": "Walk",
+        "minutes": 20,
+        "meet": "Louvre Pyramid",
+        "note": "Allow for timed entry. Check opening hours.",
+        "xy": [
+          48.8606,
+          2.3376
+        ]
+      },
+      {
+        "start": "14:15",
+        "name": "Tuileries Garden",
+        "end": "14:30",
+        "mode": "Walk",
+        "minutes": 15,
+        "meet": "Grand Bassin Rond",
+        "note": "Walk west to the fountains. Toy boats are seasonal.",
+        "xy": [
+          48.8635,
+          2.3276
+        ]
+      }
+    ],
+    "time": 27
+  },
+  {
+    "day": 6,
+    "city": "Paris",
+    "base": "Opéra",
+    "week": "THU",
+    "night": "Opéra",
+    "items": [
+      {
+        "start": "09:30",
+        "name": "Montmartre",
+        "end": "10:00",
+        "mode": "Metro 12 + walk",
+        "minutes": 30,
+        "meet": "Place du Tertre",
+        "note": "Walk to a line 12 station, ride to Abbesses and explore the artists’ square.",
+        "xy": [
+          48.8865,
+          2.3408
+        ]
+      },
+      {
+        "start": "13:55",
+        "name": "Sacré-Cœur",
+        "end": "14:00",
+        "mode": "Walk",
+        "minutes": 5,
+        "meet": "Sacré-Cœur steps",
+        "note": "Follow Rue du Chevalier de la Barre to the basilica.",
+        "xy": [
+          48.8867,
+          2.3431
+        ]
+      }
+    ],
+    "time": 33
+  },
+  {
+    "day": 7,
+    "city": "Amsterdam",
+    "base": "Jordaan",
+    "week": "FRI",
+    "night": "Jordaan",
+    "items": [
+      {
+        "start": "08:20",
+        "name": "Gare du Nord",
+        "end": "08:50",
+        "mode": "Metro + walk",
+        "minutes": 30,
+        "meet": "Gare du Nord Eurostar platforms",
+        "note": "Check the departure board.",
+        "xy": [
+          48.8809,
+          2.3553
+        ]
+      },
+      {
+        "start": "09:30",
+        "name": "Centraal",
+        "end": "12:50",
+        "mode": "Eurostar",
+        "minutes": 200,
+        "meet": "Amsterdam Centraal main hall",
+        "note": "Ride through Belgium. Same time zone.",
+        "xy": [
+          52.3791,
+          4.9
+        ]
+      },
+      {
+        "start": "13:35",
+        "name": "Jordaan",
+        "end": "14:00",
+        "mode": "Tram + walk",
+        "minutes": 25,
+        "meet": "Westerkerk",
+        "note": "Check in near the western canals.",
+        "xy": [
+          52.3745,
+          4.883
+        ]
+      },
+      {
+        "start": "16:15",
+        "name": "Canal cruise",
+        "end": "16:30",
+        "mode": "Walk",
+        "minutes": 5,
+        "meet": "Prinsengracht by Westerkerk",
+        "note": "Allow ten minutes to board. Check the actual departure pier.",
+        "xy": [
+          52.3758,
+          4.884
+        ]
+      }
+    ],
+    "time": 39
+  },
+  {
+    "day": 8,
+    "city": "Amsterdam",
+    "base": "Jordaan",
+    "week": "SAT",
+    "night": "Jordaan",
+    "items": [
+      {
+        "start": "09:35",
+        "name": "Rijksmuseum",
+        "end": "10:00",
+        "mode": "Walk",
+        "minutes": 25,
+        "meet": "Museumplein entrance",
+        "note": "Follow Prinsengracht south. Reserve a timed entry.",
+        "xy": [
+          52.36,
+          4.8852
+        ]
+      },
+      {
+        "start": "13:15",
+        "name": "Vondelpark",
+        "end": "13:30",
+        "mode": "Walk",
+        "minutes": 15,
+        "meet": "Vondelpark east entrance",
+        "note": "Pick up picnic supplies and walk west.",
+        "xy": [
+          52.358,
+          4.8736
+        ]
+      }
+    ],
+    "time": 45
+  },
+  {
+    "day": 9,
+    "city": "Amsterdam",
+    "base": "Jordaan",
+    "week": "SUN",
+    "night": "Jordaan",
+    "items": [
+      {
+        "start": "08:55",
+        "name": "Zaanse Schans",
+        "end": "10:00",
+        "mode": "Train + walk",
+        "minutes": 65,
+        "meet": "Zaanse Schans windmills",
+        "note": "Via Centraal and Zaandijk Zaanse Schans. Day trip only.",
+        "xy": [
+          52.473,
+          4.816
+        ]
+      },
+      {
+        "start": "15:55",
+        "name": "Jordaan",
+        "end": "17:00",
+        "mode": "Walk + train",
+        "minutes": 65,
+        "meet": "Westerkerk",
+        "note": "Return to the same Amsterdam base.",
+        "xy": [
+          52.3745,
+          4.883
+        ]
+      },
+      {
+        "start": "18:55",
+        "name": "Canal dinner",
+        "end": "19:00",
+        "mode": "Walk",
+        "minutes": 5,
+        "meet": "Jordaan canal terrace",
+        "note": "Dinner by the water.",
+        "xy": [
+          52.375,
+          4.881
+        ]
+      }
+    ],
+    "time": 51
+  },
+  {
+    "day": 10,
+    "city": "Amsterdam",
+    "base": "Jordaan",
+    "week": "MON",
+    "night": "Depart",
+    "items": [
+      {
+        "start": "08:25",
+        "name": "Canal breakfast",
+        "end": "08:30",
+        "mode": "Walk",
+        "minutes": 5,
+        "meet": "Prinsengracht café",
+        "note": "Have breakfast, then collect bags from the hotel.",
+        "xy": [
+          52.3754,
+          4.885
+        ]
+      },
+      {
+        "start": "10:30",
+        "name": "Schiphol",
+        "end": "11:20",
+        "mode": "Walk + train",
+        "minutes": 50,
+        "meet": "Schiphol departures",
+        "note": "Walk to Centraal for an airport train. Verify terminal and baggage deadlines.",
+        "xy": [
+          52.31,
+          4.768
+        ]
+      },
+      {
+        "start": "",
+        "name": "Schiphol",
+        "end": "15:00",
+        "mode": "Flight",
+        "minutes": 0,
+        "meet": "Schiphol departure gate",
+        "note": "Departure time from the sample plan. Confirm your ticket.",
+        "xy": [
+          52.31,
+          4.768
+        ]
+      }
+    ],
+    "time": 57
+  }
+]

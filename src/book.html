@@ -1,0 +1,62 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Europe by train • A ten-day journey</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1190px;background:#fff6e4;color:#102c39;font:16px/1.5 system-ui;padding:2vw}header,.row,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}h1,h2,h3,p{margin:0}h1,h2{font:700 clamp(29px,4vw,52px)/1.1 Georgia}h2{font-size:32px}small{font:bold 12px monospace;letter-spacing:.1em;color:#a23e30}a,button,input{display:inline-block;border-radius:24px;border:1px solid #1c6064;background:none;color:#1c6064;padding:9px 15px;font:600 14px system-ui;text-decoration:none;cursor:pointer}button:hover,a:hover,.active{background:#1c6064;color:white}video{width:100%;display:block;aspect-ratio:16/9;background:#102c39;border-radius:16px;margin:20px 0 12px}video::cue{font-size:75%;background:#102c39}nav{display:grid;grid-template-columns:repeat(10,1fr);gap:7px;margin:12px 0 18px}nav button{padding:5px;border:none;border-radius:8px}nav img{display:block;width:100%}section,footer{border-top:1px solid #cabb9d;padding:20px 0}article{padding:18px 0;border-bottom:1px dashed #cabb9d}article:last-child{border:none}article p{margin:5px 0 10px}article a{margin-right:6px}.split{display:grid;grid-template-columns:1fr 1.15fr;gap:32px;margin-top:16px}svg{display:block;width:100%;margin-bottom:12px}aside{align-self:start;position:sticky;top:12px}strong{color:#a23e30}#hint{color:#1c6064;font-size:14px}footer{justify-content:flex-start}#full{width:100%}[hidden]{display:none!important}@media(max-width:740px){body{padding:14px}nav{grid-template-columns:repeat(5,1fr);gap:3px}nav button{padding:4px}.split{display:block}aside{position:static}header a{font-size:12px;padding:7px 10px}h1{font-size:26px}video{margin:12px 0}small{font-size:11px}h2{font-size:27px}}
+</style>
+<header><div><small>LONDON   /   PARIS   /   AMSTERDAM</small><h1>Europe by train</h1></div><a href="@PLAN@" id=plan download=Itinerary.png>Save itinerary ↓</a></header>
+<video id=v controls playsinline preload=auto src="@VIDEO@"><track kind=subtitles srclang=en label=English id=sub></video>
+<div class=row><small id=now></small><span id=hint>Pause for the plan · Pick a stamp to jump</span></div>
+<nav id=rail></nav><img hidden id=full alt="Full ten-day route">
+<section id=detail></section>
+<footer><label>First Saturday <input type=date id=date></label><button id=ical>Save 10 days to calendar ↓</button><p id=msg role=status></p></footer>
+<p>All times are local estimates. Hotel areas, meeting points and transfers are suggestions. Check tickets, opening times and boarding requirements. Maps are schematic. Directions open online.</p>
+<script>
+const D=@DATA@,el=id=>document.getElementById(id),v=el('v'),rail=el('rail'),detail=el('detail')
+el('sub').src=URL.createObjectURL(new Blob([@SUB@],{type:'text/vtt'}))
+el('full').src=el('plan').href
+let index=-1,leg=0,scene=-1
+D.forEach((d,i)=>{let b=document.createElement('button');b.innerHTML='<img alt="Day '+d.day+' '+d.city+'" src="'+d.stamp+'">';b.onclick=()=>{v.currentTime=d.time+.32;update();if(!v.paused)v.play()};rail.append(b)})
+function update(){
+ let i=Math.max(0,D.findLastIndex(d=>d.time<=v.currentTime)),d=D[i]
+ detail.hidden=!v.paused
+ el('full').hidden=!v.paused||v.currentTime<63
+ let sc=[5,9,12,15,18,21,24,27,30,33,36,39,42,45,48,51,54,57,60].findLastIndex(t=>v.currentTime>=t),target=sc<0?0:[2,0,1,0,1,1,3,0,1,0,1,1,3,0,1,0,1,0,1][sc]
+ if(i===index){if(sc!==scene)focusLeg(target,false);scene=sc;return}
+ scene=sc
+ index=i
+ el('now').textContent='DAY '+d.day+' / 10   ·   '+d.city.toUpperCase()
+ Array.from(rail.children).forEach((b,n)=>b.classList.toggle('active',i===n))
+ detail.innerHTML=`<div class=row><div><small>${d.week}  /  DAY ${d.day}</small><h2>${d.city}</h2></div><a href="${d.card}" download="Day-${d.day}.jpg">Save day card ↓</a></div><div class=split><aside><div id=map></div><p><b>${i==9?'Departure day':'Suggested stay · '+d.base}</b></p><p id=point></p></aside><div>${d.items.map((o,j)=>{
+ let from=j?d.items[j-1].xy:d.origin
+ if(i==9&&j==1)from=d.origin
+ let url=o.minutes?'dir/?api=1&origin='+from+'&destination='+o.xy+'&travelmode='+(o.mode==='Walk'?'walking':'transit'):'search/?api=1&query='+o.xy
+ return `<article><small>${o.start?o.start+' → ':''}${o.end}   /   ${o.mode} ${o.minutes?o.minutes+' MIN':''}</small><h3>${o.name}</h3><p>${o.note}</p><p><strong>Meet</strong> · ${o.meet}</p><button class=pin onclick="focusLeg(${j})">Map</button> <a target=_blank rel=noopener href="https://www.google.com/maps/${url}">Directions ↗</a><button onclick="copyPoint(this,${j})">Copy meet</button></article>`
+ }).join('')}</div></div>`
+ focusLeg(target,false)
+}
+function focusLeg(j,scroll=true){
+ leg=j;let d=D[index],o=d.items[j],prev=j&&!(index===9&&j===1)?d.items[j-1]:{name:d.fromName,xy:d.origin}
+ let [a,b]=prev.xy,[c,e]=o.xy,x=(e-b)*Math.cos(a*Math.PI/180),y=a-c,m=Math.max(Math.abs(x)/110,Math.abs(y)/59,1e-8)
+ let X=x/m,Y=y/m,dist=Math.hypot(x,y)*111
+ el('map').innerHTML=`<svg viewBox="0 0 380 228"><defs><pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#32505b"/></pattern></defs><rect width="380" height="228" rx="16" fill="#102c39"/><rect width="380" height="228" rx="16" fill="url(#grid)"/><text x="18" y="28" fill="white">↑ N</text><path d="M${190-X} ${112-Y} L${190+X} ${112+Y}" stroke="#ffd26c" stroke-width="3" stroke-dasharray="6 5"/>${[-1,1].map(h=>`<circle cx="${190+h*X}" cy="${112+h*Y}" r="16" fill="${h>0?'#ffd26c':'#fff6e4'}"/><text text-anchor="middle" x="${190+h*X}" y="${118+h*Y}">${h>0?'B':'A'}</text>`).join('')}<text x="190" y="214" text-anchor="middle" fill="#fff6e4" font-size="14">${dist?dist.toFixed(1)+' km · straight line':'Meeting area'}</text></svg>`
+ el('point').textContent='A · '+prev.name+'   →   B · '+o.name
+ document.querySelectorAll('.pin').forEach((p,k)=>p.classList.toggle('active',k===j))
+ if(scroll&&innerWidth<741)el('map').scrollIntoView({behavior:'smooth'})
+}
+async function copyPoint(b,j){let o=D[index].items[j],s=o.end+' · '+o.meet+' · '+o.name+' https://maps.google.com/?q='+o.xy
+ try{await navigator.clipboard.writeText(s);b.textContent='Copied ✓'}catch{prompt('Copy meeting details',s)}}
+for(let e of ['pause','play','timeupdate','seeked','ended'])v.addEventListener(e,update)
+update()
+el('ical').onclick=()=>{
+let day=new Date(el('date').value+'T12:00:00Z'),msg=el('msg')
+if(day.getUTCDay()!==6){msg.textContent='Choose a Saturday to match the itinerary.';return}
+let stamp=t=>t.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z',utc=(t,zone)=>{
+ let a=new Date(day.toISOString().slice(0,10)+'T'+t+':00Z'),h=+new Intl.DateTimeFormat('en-GB',{hour:'2-digit',timeZone:'Europe/'+zone,hourCycle:'h23'}).format(a)
+ return stamp(new Date(+a-(h-a.getUTCHours())*3600000))}
+let events=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Europe by Train//Trip//EN']
+for(let d of D){d.items.forEach((o,j)=>{
+ let zone=j===0&&[4,7].includes(d.day)?D[d.day-2].city:d.city,src=j===1&&[4,7].includes(d.day)?D[d.day-2].city:zone
+ events.push('BEGIN:VEVENT','UID:rail-'+day.toISOString().slice(0,10)+'-'+j+'@trip.local','DTSTAMP:'+stamp(new Date()),'DTSTART:'+utc(o.start||o.end,src),o.start?'DTEND:'+utc(o.end,zone):'DURATION:PT30M','SUMMARY:Suggested · '+o.mode+' - '+o.name,'LOCATION:'+o.meet.replaceAll(',','\\,'),'DESCRIPTION:'+o.note.replaceAll(',','\\,')+' / '+(d.day===10?'Departure':'Stay near '+d.base),'END:VEVENT')
+ });day.setUTCDate(day.getUTCDate()+1)}
+events.push('END:VCALENDAR','')
+let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([events.map(x=>x.replace(/(.{62})(?=.)/gu,'$1\r\n ')).join('\r\n')],{type:'text/calendar'}));a.download='Europe.ics';a.click();msg.textContent='Calendar prepared in local trip times.'}
+</script></html>

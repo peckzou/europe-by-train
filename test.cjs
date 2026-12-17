@@ -1,0 +1,17 @@
+const {chromium}=require('../play/node_modules/playwright')
+;(async()=>{let b=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']})
+try{
+let p=await b.newPage({viewport:{width:390,height:844}})
+p.on('pageerror',e=>console.log(e.message))
+await p.setContent(require('fs').readFileSync('out/Europe.html','utf8'))
+await p.waitForSelector('nav button',{timeout:4000})
+await p.locator('nav button').nth(3).click()
+await p.evaluate(async()=>{await v.play();v.textTracks[0].mode="showing"})
+await p.waitForTimeout(700)
+console.log(await p.evaluate(()=>[v.duration,v.currentTime,detail.hidden,v.textTracks[0].cues?.length]))
+await p.evaluate(()=>v.pause());await p.waitForTimeout(200)
+await p.screenshot({path:'/tmp/phone.jpg'})
+await p.fill('#date','2027-07-03')
+let pr=p.waitForEvent('download',{timeout:4000});await p.click('#ical');await (await pr).saveAs('/tmp/check.ics')
+for(let i=0;i<10;i++){await p.locator('nav button').nth(i).click();console.log(await p.evaluate(()=>[index,v.currentTime,document.body.scrollWidth,detail.hidden]))}
+}finally{await b.close()}})()
